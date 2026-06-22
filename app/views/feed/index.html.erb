@@ -1,0 +1,37 @@
+<% content_for :title, "NewsPulse" %>
+
+<div class="feed-head">
+  <h1>Em alta agora</h1>
+  <% if @last_updated %>
+    <span class="updated">Atualizado <%= time_ago_in_words(@last_updated) %> atrás</span>
+  <% end %>
+</div>
+
+<% if @articles.any? %>
+  <ol class="feed">
+    <% @articles.each_with_index do |article, i| %>
+      <li class="article">
+        <span class="rank"><%= i + 1 %></span>
+        <div class="body">
+          <a class="title" href="<%= article.url.presence || "#" %>" target="_blank" rel="noopener">
+            <%= article.title %>
+          </a>
+          <div class="meta">
+            <span class="points"><%= article.points %> pts</span>
+            <span class="dot">·</span>
+            <span class="domain"><%= article.domain %></span>
+            <% if article.posted_at %>
+              <span class="dot">·</span>
+              <span><%= article.age_in_words %></span>
+            <% end %>
+          </div>
+        </div>
+      </li>
+    <% end %>
+  </ol>
+<% else %>
+  <div class="empty">
+    <p>Nenhuma notícia ainda.</p>
+    <p>Clique em <strong>Atualizar agora</strong> (ou rode <code>bin/rails db:seed</code>) para buscar.</p>
+  </div>
+<% end %>
